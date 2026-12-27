@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Allez Karelle</title>
+<meta name="claude:search" content="Site d'encouragement pour les révisions de Karelle, en français. Un minuteur de sessions fait pousser une fleur dans un grand livre ouvert à chaque session finie, avec une liste de matières à cocher, des lettres « ouvre quand », des conseils pour réviser et un compte à rebours avant l'examen. Illustration jaune soleil, rose et verte. Minuteur Pomodoro, carnet de motivation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffd04f;--ink:#3b0f3a;--pink:#d3176c;--rose:#ffc4d8;--cream:#fffaf0;--leaf:#2f8a4e}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:22px}p{margin:0;max-width:62ch}
+section{padding:clamp(48px,7vw,92px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button{font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:46px;padding:10px 20px;border:0;border-radius:99px;background:var(--pink);color:#fff;cursor:pointer}
+button:hover{background:#a90f54}button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}button.alt:hover{background:#ffe6ef}
+input{font:16px/1.4 "Nunito Sans",system-ui,sans-serif;min-height:46px;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;height:min(100svh,880px);min-height:660px;padding:0;overflow:hidden;background:linear-gradient(#ffc63a,#ffe08a 75%)}
+#scene{position:absolute;inset:0;width:100%;height:calc(100% - 74px)}
+.hero{position:relative;text-align:center;padding:clamp(28px,5.5vh,56px) 16px 0;pointer-events:none}
+h1{font-size:clamp(42px,6.2vw,76px)}.hero p{margin:14px auto 0;font-size:clamp(17px,1.9vw,20px);max-width:40ch}
+.play{position:absolute;inset:auto 0 0;height:75px;justify-content:center;padding:0 12px 14px;background:#2f8a4e}
+.play a{font-weight:700;color:var(--ink)}
+.bloom{transform-box:fill-box;transform-origin:center;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.new{animation:pop .9s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{from{transform:scale(0)}}
+.fly{animation:fly 17s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(170px,-60px)}}
+.cloud{animation:cl 40s linear infinite alternate}@keyframes cl{to{transform:translateX(90px)}}
+@media(max-width:600px){#scene{height:calc(100% - 122px)}.play{height:123px;padding:0 12px;background:#2f8a4e;align-content:center;gap:9px}}
+</style>
+<section id="top">
+  <svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="600" cy="440" r="250" fill="#fff0b8"/>
+    <g fill="#fff"><path class="cloud" d="M90 300q4-34 40-30 14-34 52-22 34-8 40 24 34 0 34 28z"/><path class="cloud" style="animation-delay:-20s" d="M930 260q4-30 36-27 14-30 48-19 32-6 36 21 30 0 30 25z"/></g>
+    <path fill="#9ed08a" d="M0 520q180-120 390-50t400-20 410 40v210H0z"/>
+    <path fill="#62b06a" d="M0 590q220-90 470-40t420-20 310 30v140H0z"/>
+    <g id="side"></g>
+    <path fill="#2f8a4e" d="M0 640q260-50 600-24t600-6v90H0z"/>
+    <g id="stems" fill="none" stroke="#1f6b3a" stroke-width="6" stroke-linecap="round"></g>
+    <g id="heads"></g>
+    <ellipse cx="604" cy="662" rx="250" ry="14" fill="#1f6b3a"/>
+    <path fill="#8f0f4a" d="M368 566q120-34 232 16 112-50 232-16v92q-120-20-232 8-112-28-232-8z"/>
+    <path fill="#fff" d="M384 552q118-30 216 24v72q-98-40-216-18z"/><path fill="#ffe9d1" d="M816 552q-118-30-216 24v72q98-40 216-18z"/>
+    <path fill="#f3cfae" d="M600 576q28-16 56-22v72q-30 8-56 22z"/>
+    <g stroke="#d9a7b8" stroke-width="4" stroke-linecap="round" fill="none"><path d="M410 566q76-14 150 14M410 584q76-14 150 14M410 602q60-10 110 4"/><path d="M790 566q-52-10-104 2M790 584q-52-10-104 2M790 602q-40-8-76 0"/></g>
+    <g class="fly"><g transform="translate(330 400)"><path fill="#d3176c" d="M0 0Q-26-34-34-10T0 4zM0 0q26-34 34-10T0 4z"/><path fill="#ff8a3c" d="M0 2q-24 6-18 22T0 6zM0 2q24 6 18 22T0 6z"/><path stroke="#3b0f3a" stroke-width="4" stroke-linecap="round" d="M0-6v22"/></g></g>
+  </svg>
+  <div class="hero"><h1>Allez Karelle, tu vas y arriver</h1><p id="count">À chaque session de révision terminée, une fleur de plus sort de ton livre.</p></div>
+  <div class="row play"><button id="go">Commencer une session</button><button id="need" class="alt">J’ai besoin d’un petit mot</button></div>
+</section>
+
+<style>
+#reviser{background:var(--cream)}#reviser .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+#t{font-size:clamp(84px,14vw,150px);color:var(--pink);font-variant-numeric:tabular-nums;margin:18px 0 6px}
+#bar{height:16px;border-radius:9px;background:var(--rose);overflow:hidden;margin:0 0 18px}#bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:9px}
+#pre button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #e6b9c9;padding:10px 16px}#pre button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+#msg{margin-top:16px;font-weight:600;min-height:52px}
+#add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:20px 0 8px}
+#list{list-style:none;padding:0;margin:0}#list li{display:flex;align-items:center;gap:8px;border-bottom:2px solid #f6dcc9}
+#list label{flex:1;display:flex;gap:12px;align-items:center;min-height:52px;cursor:pointer;overflow-wrap:anywhere}
+#list input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--leaf)}#list .ok span{text-decoration:line-through;opacity:.65}
+#list button{background:none;color:var(--ink);padding:8px 12px;font-weight:600;font-size:15px}#list button:hover{text-decoration:underline}
+@media(max-width:760px){#reviser .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="reviser"><div class="in">
+  <div>
+    <h2>Une session à la fois</h2>
+    <div class="big" id="t" role="timer">25:00</div>
+    <div id="bar"><i></i></div>
+    <div class="row" id="pre" role="group" aria-label="Durée" style="margin-bottom:14px"></div>
+    <div class="row"><button id="run">Démarrer</button><button id="zero" class="alt">Remettre à zéro</button></div>
+    <p id="msg" role="status"></p>
+  </div>
+  <div>
+    <h2>Aujourd’hui, je révise</h2>
+    <form id="add"><input id="what" maxlength="80" placeholder="Un chapitre, une fiche, un exercice…" aria-label="À réviser" autocomplete="off"><button>Ajouter</button></form>
+    <ul id="list"></ul><p id="left" style="margin-top:14px"></p>
+  </div>
+</div></section>
+
+<style>
+#mots{background:var(--rose)}#mots .lead{margin:14px 0 30px}
+#env{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,26px)}
+#env button{position:relative;border-radius:18px;padding:0;background:#fff;color:var(--ink);text-align:left;min-height:250px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 0 #f09cbb;font-weight:400}
+#env button:hover{background:#fffaf0}
+#env svg{width:100%;height:96px;display:block;flex:none}#env h3{padding:14px 20px 0}#env p{padding:8px 20px 22px;font-size:17px;line-height:1.5}
+#env .flap{transition:transform .5s;transform-origin:50% 0}#env [aria-expanded=true] .flap{transform:scaleY(.18)}
+@media(max-width:900px){#env{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#env{grid-template-columns:minmax(0,1fr)}#env button{min-height:200px}}
+</style>
+<section id="mots"><div class="in">
+  <h2>Ouvre quand…</h2><p class="lead">Six petites lettres pour toi. Touche celle dont tu as besoin.</p>
+  <div id="env"></div>
+</div></section>
+
+<style>
+#tips{background:var(--pink);color:#fff}#tips ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+#tips h3{font-size:25px;color:#ffe27a;margin-bottom:8px}
+@media(max-width:900px){#tips ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#tips ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tips"><div class="in"><h2>Réviser malin, pas juste longtemps</h2><ul>
+  <li><h3>Ferme le cahier</h3><p>Récite ou écris ce dont tu te souviens, puis vérifie. Se tester ancre mieux que relire.</p></li>
+  <li><h3>Reviens-y</h3><p>Revois un chapitre le lendemain, puis quelques jours après, plutôt qu’en une seule fois.</p></li>
+  <li><h3>Explique-le</h3><p>Raconte la notion à voix haute, comme à quelqu’un qui débute. Là où ça coince, c’est là qu’il faut revoir.</p></li>
+  <li><h3>Dors</h3><p>Le sommeil aide la mémoire à se fixer. Une vraie nuit vaut mieux qu’une nuit blanche.</p></li>
+</ul></div></section>
+
+<style>
+#exam{text-align:center;padding-bottom:0;background:var(--sun);overflow:hidden}#n{font-size:clamp(90px,17vw,190px);color:var(--pink);margin:22px 0 0}
+#exam label{display:block;font-weight:700;margin:26px 0 8px}#exam input{width:230px}#nl{margin:0 auto;font-size:20px;font-weight:600}
+footer{margin:52px calc(-1*max(5vw,16px)) 0}footer svg{display:block;width:100%;height:110px}footer p{margin-top:-2px;position:relative;max-width:none;background:var(--leaf);color:#fff;padding:4px 16px 34px;font-weight:600;font-size:18px}
+</style>
+<section id="exam">
+  <h2>Le grand jour</h2><div class="big" id="n" hidden></div><p id="nl">Choisis la date de ton examen et je compte les jours avec toi.</p>
+  <label for="date">Date de l’examen</label><input type="date" id="date">
+  <footer><svg id="foot" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><p>Fait avec amour, rien que pour toi, Karelle.</p></footer>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='karelle-revisions';
+let S={n:0,day:'',d:0,len:25,todo:[],date:'',end:0,rest:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+const pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+
+/* fleurs */
+const C=[['#d3176c','#a90f54'],['#ff8a3c','#e06a1c'],['#fff','#ffdbe6'],['#ff6f9f','#e24c80'],['#8b4fc4','#6d36a3']];
+const flower=(x,y,k,s=1,cls='bloom')=>{const[a,b]=C[k%5],n=[8,6,10][k%3],w=[9,13,7][k%3];return`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}" style="animation-delay:-${k*.7%5}s">${Array.from({length:n},(_,i)=>`<ellipse cy="-22" rx="${w}" ry="18" fill="${i%2?b:a}" transform="rotate(${i*360/n})"/>`).join('')}<circle r="11" fill="#ffd04f"/><path d="M3-10a11 11 0 0 1 0 20 14 14 0 0 0 0-20z" fill="#e9a21f"/></g></g>`};
+const slot=[[600,350],[515,398],[690,392],[448,462],[756,458],[560,452],[645,458],[455,365],[748,360],[405,520],[800,512],[505,498],[700,502],[545,318],[655,312],[395,425],[808,420],[600,415]];
+const garden=pop=>{const k=Math.min(slot.length,5+S.n),v=slot.slice(0,k);
+$('stems').innerHTML=v.map(([x,y],i)=>`<path d="M600 580Q${600+(x-600)*.35} ${y+90} ${x} ${y}"/>${i%2?'':`<path fill="#2f8a4e" stroke="none" d="M${600+(x-600)*.45} ${y+95}q${x<600?-34:34}-22 ${x<600?-44:44} 6-24 12 ${x<600?44:-44}-6z"/>`}`).join('');
+$('heads').innerHTML=v.map(([x,y],i)=>flower(x,y,i,i<3?1.35:1.1,pop&&i==k-1&&S.n<=slot.length-5?'bloom new':'bloom')).join('');
+if(S.day!==today()){S.day=today();S.d=0}
+$('count').textContent=S.n?`${pl(S.n,'session')} terminée${S.n>1?'s':''}${S.d?`, dont ${S.d} aujourd’hui`:''}. Regarde comme ça pousse !`:'À chaque session de révision terminée, une fleur de plus sort de ton livre.'};
+const row=(xs,y,s)=>xs.map(([x,h],i)=>`<path d="M${x} ${y}V${y-h}" stroke="#1f6b3a" stroke-width="5"/>`+flower(x,y-h,i+1,s)).join('');
+$('side').innerHTML=row([[40,90],[105,60],[165,110],[235,70],[300,45],[890,50],[960,95],[1030,60],[1095,115],[1160,75]],650,1);
+$('foot').innerHTML=row([[60,60],[150,40],[250,66],[360,38],[470,58],[590,42],[700,64],[810,38],[920,60],[1040,44],[1140,62]],110,.75)+'<path fill="#2f8a4e" d="M0 88q300-26 600-6t600-4v32H0z"/>';
+
+/* minuteur */
+const cheer=['Bravo mon cœur, une fleur de plus. Respire, bois un verre d’eau.','Une session de faite, et personne ne pourra te l’enlever.','Je suis fier de toi. Cinq minutes de pause, tu les as méritées.','Tu avances, même quand tu ne le vois pas.','Quelle championne. Étire-toi un peu avant la suite.'];
+let ac;const chime=()=>{try{[0,.18,.36].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=[523,659,784][i];g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.3)})}catch{}};
+const LEN=[[15,'15 min'],[25,'25 min'],[45,'45 min'],[5,'Pause 5 min']];
+$('pre').innerHTML=LEN.map(([m,l])=>`<button data-m="${m}">${l}</button>`).join('');
+const full=()=>S.len*60000,left=()=>S.end?Math.max(0,S.end-Date.now()):S.rest||full();
+const draw=()=>{const l=Math.ceil(left()/1000),x=`${String(l/60|0).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`;$('t').textContent=x;$('bar').firstChild.style.width=100*(1-left()/full())+'%';
+$('run').textContent=S.end?'Mettre en pause':S.rest?'Reprendre':'Démarrer';$('go').textContent=S.end?`Session en cours, ${x}`:'Commencer une session';
+[...$('pre').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.len))};
+const tick=()=>{if(S.end&&Date.now()>=S.end){const br=S.len===5;S.end=S.rest=0;chime();if(br){$('msg').textContent='Pause terminée. On y retourne, doucement mais sûrement.';S.len=25}else{if(S.day!==today()){S.day=today();S.d=0}S.n++;S.d++;garden(true);$('msg').textContent=cheer[(S.n-1)%cheer.length]}save()}draw()};
+const start=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}S.end=Date.now()+left();S.rest=0;$('msg').textContent=S.len===5?'Lâche le téléphone, regarde au loin, respire.':'C’est parti. Une seule chose à la fois, le reste attendra.';save();draw()};
+$('run').onclick=()=>{if(S.end){S.rest=left();S.end=0;$('msg').textContent='En pause. Prends ton temps.';save();draw()}else start()};
+$('zero').onclick=()=>{S.end=S.rest=0;$('msg').textContent='';save();draw()};
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b){S.len=+b.dataset.m;S.end=S.rest=0;$('msg').textContent='';save();draw()}};
+$('go').onclick=()=>{if(!S.end)start();$('reviser').scrollIntoView()};$('need').onclick=()=>$('mots').scrollIntoView();
+setInterval(tick,250);
+
+/* liste */
+const list=()=>{$('list').replaceChildren(...S.todo.map((o,i)=>{const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),b=document.createElement('button');li.className=o.ok?'ok':'';c.type='checkbox';c.checked=o.ok;c.onchange=()=>{o.ok=c.checked;save();list()};s.textContent=o.t;l.append(c,s);b.textContent='Retirer';b.setAttribute('aria-label','Retirer '+o.t);b.onclick=()=>{S.todo.splice(i,1);save();list()};li.append(l,b);return li}));
+const r=S.todo.filter(o=>!o.ok).length;$('left').textContent=!S.todo.length?'Note deux ou trois choses, pas plus. Une petite liste finie vaut mieux qu’une longue liste qui fait peur.':r?`Encore ${pl(r,'chose')}. Tu gères.`:'Tout est coché. Ferme les cahiers, la soirée est à toi.'};
+$('add').onsubmit=e=>{e.preventDefault();const t=$('what').value.trim();if(t){S.todo.push({t,ok:false});$('what').value='';save();list()}};
+
+/* lettres */
+const L=[['tu doutes de toi','Tu as déjà réussi des choses qui te faisaient peur. Celle-ci n’est pas différente. Moi, je ne doute pas de toi une seconde.'],['tu es fatiguée','Alors repose-toi, vraiment. Te reposer, ce n’est pas abandonner. Le cours sera encore là demain, et toi tu seras plus forte.'],['tu bloques','Passe à autre chose et reviens-y plus tard. Un exercice qui résiste ne dit rien de ta valeur, il dit juste qu’il est difficile.'],['tu veux tout lâcher','Fais seulement cinq minutes. Si après tu veux arrêter, arrête. Et appelle-moi, je suis là.'],['c’est la veille de l’examen','Tu as fait ta part. Prépare tes affaires, mange bien, couche-toi tôt. Demain, tu n’as qu’à montrer ce que tu sais.'],['tu as fini','Je le savais. Quel que soit le résultat, je suis fier du courage que tu y as mis. Maintenant, on fête ça tous les deux.']];
+const shut='Touche pour ouvrir la lettre.';
+$('env').innerHTML=L.map(([h],i)=>`<button aria-expanded="false"><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><path fill="${['#ff8a3c','#8b4fc4','#d3176c'][i%3]}" d="M0 0h300v96H0z"/><path class="flap" fill="${['#ffb27c','#b48be0','#f0598f'][i%3]}" d="M0 0h300L158 80q-8 6-16 0z"/></svg><h3>${h}</h3><p>${shut}</p></button>`).join('');
+[...$('env').children].forEach((b,i)=>{b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.lastChild.textContent=o?L[i][1]:shut}});$('env').children[0].click();
+
+/* examen */
+const exam=()=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(S.date);$('n').hidden=!m;if(!m){$('nl').textContent='Choisis la date de ton examen et je compte les jours avec toi.';return}
+const a=new Date(),d=Math.round((Date.UTC(m[1],m[2]-1,m[3])-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);$('n').hidden=d<=0;$('n').textContent=d;$('nl').textContent=d>0?`jour${d>1?'s':''} avant l’examen. On y va tranquillement, un jour après l’autre.`:d===0?'C’est aujourd’hui. Respire, tu es prête.':'C’est derrière toi. Bravo, vraiment.'};
+$('date').oninput=()=>{S.date=$('date').value;save();exam()};
+const all=()=>{$('date').value=S.date;garden();list();exam();tick()};all();
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?.(d=>{if(d?.todo){S={...S,...d};all()}});
+}
+</script>
+</body>
+</html>
